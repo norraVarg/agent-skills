@@ -37,8 +37,9 @@ available:
   `gh api repos/<owner>/<repo>/pulls/<n>/reviews --method POST`, with event
   `COMMENT`, the PR's head SHA as `commit_id`, and each comment's `path`, `line`
   and `side: RIGHT`. Ask in the closing
-  question with `AskUserQuestion`, so the developer can pick "comment on the PR",
-  "apply fixes", or "discuss first" without having to type it.
+  question with `AskUserQuestion`, so the developer can pick "fix all at once"
+  (first option), "fix one at a time", "fix specific ones", "comment on the PR",
+  or "discuss first" without having to type it.
 
 **Input:** `$ARGUMENTS` is either a review target (a PR link or number, a branch, a
 commit range — see `PROCEDURE.md` step 1) or the optional extra context its intro

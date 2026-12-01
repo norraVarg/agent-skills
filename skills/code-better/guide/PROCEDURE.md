@@ -191,8 +191,9 @@ were actually available, and which mode ran.
 
 ## Step 6 — React
 
-Ask how to proceed: fix everything found, fix specific ones, or discuss first. When
-the target is a remote pull request, also offer to comment on the PR instead of
+Ask how to proceed, with these options in order: fix all at once, fix everything
+found one at a time, fix specific ones, or discuss first. When the target is a
+remote pull request, also offer to comment on the PR instead of
 fixing it — for all findings or specific ones. Never apply a fix or post a comment
 without being told to. Post comments only: never approve the PR or request changes on it.
 
@@ -209,6 +210,9 @@ confirmation, apply it, then move to the next — rather than presenting every d
 once for a single round of approval. If a new issue turns up while fixing one (not
 already among the reported findings), surface it separately and ask before adding it
 to the queue, rather than folding it in silently.
+
+Fix all at once: show every finding's diff or before/after together, wait for one
+explicit confirmation, then apply them all.
 
 When fixing a finding, skip it instead if the fix would change intended behaviour,
 would reach outside the files under review, or turns out on closer inspection to be a
