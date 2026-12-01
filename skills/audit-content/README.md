@@ -39,9 +39,9 @@ set of files. It:
    isn't reachable.
 3. Runs `guide/CHECKLIST.md`'s categories against the text.
 4. Reports every finding, most severe first.
-5. Asks how to proceed — fix everything, fix specific ones, or discuss first — and
-   shows each fix as a diff or before/after before applying it. Never applies a fix
-   without being told to.
+5. Asks how to proceed — fix all at once, fix one at a time, fix specific ones, or
+   discuss first — and shows each fix as a diff or before/after before applying it.
+   Never applies a fix without being told to.
 
 ## How to extend
 

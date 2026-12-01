@@ -114,14 +114,18 @@ An empty list is a valid outcome; report it plainly.
 
 ## Step 5 — React
 
-Ask once how to proceed: fix everything found, fix specific ones, or discuss first.
-Never apply a fix without being told to.
+Ask once how to proceed, with these options in order: fix all at once, fix everything
+found one at a time, fix specific ones, or discuss first. Never apply a fix without
+being told to.
 
 When more than one finding is being fixed, work through them one at a time: show that
 finding's diff or before/after (per step 0's diff capability), wait for explicit
 confirmation, apply it, then move to the next — rather than presenting every diff at
 once for a single round of approval. Each confirmation approves one exact edit; the
 choice of which findings to fix was already made in one question above.
+
+Fix all at once: show every finding's diff or before/after together, wait for one
+explicit confirmation, then apply them all.
 
 If a new issue turns up while fixing one (not part of the reported findings, and a
 different defect from the one being fixed), surface it separately and ask before adding
