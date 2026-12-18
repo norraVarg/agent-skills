@@ -92,6 +92,10 @@ read cannot find these, because the copies sit far apart.
 When the target is a proposed edit or diff, audit the text as it will read after
 the edit, not only the added lines.
 
+When the target is an instruction, a rule, or a procedure, also walk one realistic case
+through it from start to end. Flag each step that needs a value that neither an earlier
+step nor the content provides.
+
 If there is nothing to audit — the content is empty, or genuinely has no issues — say so
 and stop. Do not manufacture findings to have something to report.
 
@@ -117,6 +121,10 @@ An empty list is a valid outcome; report it plainly.
 Ask once how to proceed, with these options in order: fix all at once, fix everything
 found one at a time, fix specific ones, or discuss first. Never apply a fix without
 being told to.
+
+Before you show any fix, walk the same case from step 3 through the content as it will
+read after all chosen fixes, and re-read each sentence that uses a term a fix changes.
+Revise each fix that creates a new defect, so the user approves only final fixes.
 
 When more than one finding is being fixed, work through them one at a time: show that
 finding's diff or before/after (per step 0's diff capability), wait for explicit
