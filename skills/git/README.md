@@ -6,9 +6,9 @@ conventions, whether that is one commit or several split by topic.
 - Works out what to commit and whether to push from repo state plus the developer's
   own wording — including splitting unrelated changes into separate commits when they
   are genuinely separate topics.
-- Detects each repo's own commit convention (ticket-prefixed subjects or not,
-  feature-branch-required or not) from its own history, asking only when it's
-  unclear.
+- Applies the commit message rules written in the session's instructions or the
+  repo's files, and its own format when there are none. Detects whether a feature
+  branch is required from the repo's history.
 - Checks staged changes for redundant or unnecessary comments before committing.
 - Auto-fixes and retries once on a failed prettier/lint pre-commit hook.
 - Never commits or pushes without confirmation first.

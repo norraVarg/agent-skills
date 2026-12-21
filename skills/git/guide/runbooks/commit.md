@@ -1,8 +1,9 @@
 # Runbook — commit
 
-Compose a commit message following the repo's own conventions, confirm it, and create a
-signed commit. Before composing, check the staged changes for redundant or unnecessary
-comments and let the developer decide whether to remove them. If the commit fails on a
+Compose a commit message following the repo's written commit rules, or this runbook's
+format when there are none, confirm it, and create a signed commit. Before composing,
+check the staged changes for redundant or unnecessary comments and let the developer
+decide whether to remove them. If the commit fails on a
 pre-commit hook (prettier/lint), auto-fix and retry once.
 
 **Constraints:** Subject line is always a single line, in the format from step 4. A body
@@ -11,28 +12,31 @@ prose (no bullet points). No emojis anywhere.
 
 ---
 
-## Step 1 — Determine the repo's commit convention
+## Step 1 — Find the commit rules and the branch requirement
 
-Before anything else, work out two things about this specific repo: whether it uses
-ticket-prefixed commit subjects, and whether it commits directly on the default branch
-or requires a feature branch first. Do not assume either — infer them from the repo's
-own history, and ask only when the history doesn't make it clear.
+Before anything else, work out two things: which written rules set the commit message
+format, and whether this repo commits directly on the default branch or requires a
+feature branch first.
 
 ```bash
 git log --oneline -15
 git rev-parse --abbrev-ref HEAD
 ```
 
-**Ticket prefix:** Look for a leading `type(TICKET): ...` pattern (e.g.
-`feat(ABC-123): ...`) in recent subjects.
-- Present in most recent commits → this repo uses ticket-prefixed subjects. Extract the
-  ticket for this commit from the current branch name (the leading `LETTERS-DIGITS`
-  pattern, e.g. `ABC-123-some-description` → `ABC-123`). If the branch itself carries no
-  ticket pattern, ask for the ticket number before continuing.
-- Absent from recent commits → this repo does not use ticket-prefixed subjects. Drop the
-  `(TICKET)` scope from the subject format in step 4 entirely.
-- Mixed, or too little history to tell → ask directly: does this repo use
-  ticket-prefixed commits, and if so, what's the ticket for this change?
+**Message rules:** Never take the message format from `git log`. Look for written rules
+in both places:
+- instructions loaded in this session that set a commit message format (organization,
+  repository or user instructions);
+- the repo's own files: a commitlint config, `.gitmessage`, a `commit-msg` hook,
+  contributing docs, and agent instruction files such as `CLAUDE.md` or `AGENTS.md`.
+
+- Rules found → apply them in step 4. Where two rules conflict, the session's
+  instruction precedence decides. Where they say nothing, step 4's rules apply.
+- No rules found → use step 4's format.
+
+**Ticket:** take it from the current branch name (the leading `LETTERS-DIGITS` pattern,
+e.g. `ABC-123-some-description` → `ABC-123`). No ticket in the branch name → no ticket in
+the subject, unless a rule requires one; then ask for it.
 
 **Branch requirement:** Check whether recent commits on the default branch look like
 direct commits (varied, self-contained subjects, no merge commits) or merges from
@@ -118,7 +122,8 @@ brief reason it is redundant. Then ask the developer whether to remove or keep t
 
 ## Step 4 — Compose the message
 
-Build a single-line title. When step 1 found this repo uses ticket-prefixed subjects:
+Build a single-line title in this format, unless a rule from step 1 sets another. When
+step 1 found a ticket:
 
 ```
 type(TICKET): short description
