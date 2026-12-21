@@ -8,6 +8,7 @@ onto one platform's concrete mechanisms. Claude Code is the first provider suppo
 ## Skills
 
 - [audit-content](skills/audit-content/README.md)
+- [case-study](skills/case-study/README.md)
 - [code-better](skills/code-better/README.md)
 - [git](skills/git/README.md)
 - [implement-frontend](skills/implement-frontend/README.md)
