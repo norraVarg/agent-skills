@@ -197,10 +197,11 @@ remote pull request, also offer to comment on the PR instead of
 fixing it — for all findings or specific ones. Never apply a fix or post a comment
 without being told to. Post comments only: never approve the PR or request changes on it.
 
-When commenting, draft one comment per finding, written as the developer in the
-first person. Keep each comment to two or three sentences of plain, conversational
-wording a reviewer can read at a glance, and add a one-line suggested fix where one
-exists. Show every draft first, and post only after the developer confirms. A
+When commenting, draft one comment per finding, written in the third person about
+the code. Never say "I" about the change and never assume who authored it. Keep each
+comment to two or three sentences of plain, conversational wording a reviewer can
+read at a glance, and add a one-line suggested fix where one exists. Show every
+draft first, and post only after the developer confirms. A
 finding on a line outside the PR's diff cannot carry an inline comment: pin it to
 the nearest changed line it relates to, and name the real file and line in its text.
 
