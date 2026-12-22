@@ -104,6 +104,8 @@ clear technical writing — the rules below are its core points, not an invented
   if they are really two separate points.
 - Keep sentences short: flag one running past roughly 20-25 words as a candidate to
   split, even if it is grammatically correct.
+- Keep code comments short: flag an inline comment over 20 words, or a doc-block
+  summary (JSDoc, docstring) over 40 words.
 - Prefer active voice, with a stated actor doing the action: "the update removes the
   old field," not "the old field is removed by the update" or, worse, "the old field
   is removed" with no actor at all.

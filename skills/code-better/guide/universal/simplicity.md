@@ -39,6 +39,8 @@ How code is shaped and named: size, functions, naming, comments, module layout.
 - A comment that earns its place is as short as its point allows: one idea, plain
   words, no repeating what a nearby comment already says and no contradicting one.
   Shortening a comment must not drop a constraint it was carrying.
+- An inline comment is at most 20 words; a doc-block summary (JSDoc, docstring) is at
+  most 40. If the point does not fit, simplify the code or move the detail to docs.
 - No commented-out code, no "TODO" without an owner or reference, no comments that
   merely repeat the function name.
 - Describe the code as it stands, never the edit that produced it. No `now uses`,
