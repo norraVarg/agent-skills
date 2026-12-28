@@ -63,6 +63,10 @@ job. These rules hold across frameworks and runtimes.
 - Never log secrets, credentials, tokens, or personal data. Redact at the logging
   layer, not by remembering to — the same rule extends to error payloads returned
   to clients, which are easier to forget because they are not called logs.
+- When the project has an error tracking mechanism, every new failure path uses it, not a
+  bare throw or log line. Check that the category, identifier, status code, and catalogue
+  entry follow the project's written rules.
+- A tracked error records the values the failed check read.
 - Emit metrics for the things you would page on: error rate, latency, queue depth,
   dependency health.
 

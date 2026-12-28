@@ -13,7 +13,10 @@ layers rank, and which layers a given file gets. It does not run on its own.
 
 A project's existing conventions can outweigh a style rule: matching what the
 surrounding code already does is often more valuable than enforcing this guide's
-preference. Nothing outweighs a safety rule.
+preference. Only a project's written rule can outweigh a safety rule.
+
+A project's **written rules** (`PROCEDURE.md` step 2) are not the same as its existing
+conventions: a finding may quote one like any guide rule.
 
 ## Rules a review cannot check
 
@@ -27,11 +30,15 @@ check; it produces no finding, regardless of precedence.
 For safety rules, existing conventions never apply — they cannot override a safety
 rule, so they are not part of this chain:
 
-    universal/  >  domains/  >  languages/
+    the project's written rules  >  universal/  >  domains/  >  languages/
 
-For style rules, existing conventions outrank the guide's own preference:
+A written rule that relaxes a safety rule wins when it states why. Without a reason, report
+the conflict and let the developer decide. A rule that the reviewed change itself relaxes is
+always reported.
 
-    the project's existing conventions  >  universal/  >  domains/  >  languages/
+For style rules, written rules and existing conventions outrank the guide's own preference:
+
+    the project's written rules  >  its existing conventions  >  universal/  >  domains/  >  languages/
 
 Higher wins on conflict; lower adds detail. A domain or language rule may restate a
 universal rule for its own setting; that repeat is deliberate, and the higher layer wins

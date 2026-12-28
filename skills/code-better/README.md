@@ -7,6 +7,8 @@ pull request given its link, against a portable coding guide.
 - A **universal core** that applies to all languages and both frontend and backend work.
 - **Domain** rules (frontend, backend) and **language** rules (TypeScript/JavaScript
   today), selected automatically from the files under review.
+- The **project's own written rules**, read from its docs and agent instruction files.
+  They win over the guide.
 - Every finding is checked before it is trusted, not just accepted from a single read —
   by an independent pass where the platform has one, otherwise by a deliberately
   skeptical second look that the report says it used.
@@ -29,7 +31,8 @@ Invoke the skill after making changes, staged, unstaged, or both. It:
 
 1. Gathers the diff: everything not yet committed, or the whole diff of a pull request,
    branch, or commit range you name.
-2. Classifies each changed file (language, domain) and loads the matching guide layers.
+2. Classifies each changed file (language, domain) and loads the matching guide layers
+   and the project's own written rules.
 3. Finds candidate rule violations, quoting the exact rule for each.
 4. Checks every candidate independently before trusting it.
 5. Reports the survivors, most severe first.
