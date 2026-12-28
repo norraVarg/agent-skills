@@ -159,6 +159,11 @@ Rules:
   - **No trailing period.**
 - Cover all the important points of the staged changes while staying short and simple —
   one clear line.
+- **Name the behaviour, not the code.** Say what the software now checks, refuses, allows,
+  shows or fixes, in words a teammate understands without opening the diff. Name a file,
+  function, variable or error code only when it is the thing being changed.
+  - Good: `refuse orders from another store` — Poor: `add storeId check to orderHandler`
+  - Good: `test that expired coupons are refused` — Poor: `add more unit tests`
 - Describe the change itself, not where it came from or how it was produced — the
   origin of a change (a source it was ported from, a prior investigation) belongs in
   a body if anywhere, never the subject.
